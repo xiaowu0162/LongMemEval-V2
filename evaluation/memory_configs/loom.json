@@ -1,0 +1,14 @@
+{
+  "memory_type": "loom",
+  "memory_params": {
+    "base_url": "http://127.0.0.1:8080",
+    "api_token_env": "LOOM_API_TOKEN",
+    "org": "longmemeval_v2",
+    "agent_id": "longmemeval-v2",
+    "ingest_mode": "messages",
+    "top_k": 20,
+    "search_mode": "hybrid",
+    "alpha": 0.5,
+    "timeout_seconds": 120.0
+  }
+}

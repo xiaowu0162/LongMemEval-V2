@@ -26,6 +26,7 @@ METHODS = {
     "codex",
     "agentrunbook_c",
     "agentrunbook_c_v2",
+    "loom",
 }
 
 OPENAI_SDK_TIMEOUT_SECONDS_BY_REASONING_EFFORT = {
