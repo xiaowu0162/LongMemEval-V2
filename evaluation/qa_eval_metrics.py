@@ -68,6 +68,11 @@ def split_phrases(
     return [part for part in normalized_parts if part]
 
 
+def _phrase_pattern(phrase: str) -> re.Pattern[str]:
+    # A phrase can start or end in punctuation when strip_punct=False.
+    return re.compile(rf"(?<!\w){re.escape(phrase)}(?!\w)")
+
+
 def norm_phrase_set_match(
     prediction: str | None,
     answer: str | None,
@@ -81,8 +86,7 @@ def norm_phrase_set_match(
     if require_non_empty and (not normalized_pred or not answer_phrases):
         return False
     for phrase in set(answer_phrases):
-        pattern = r"\b%s\b" % re.escape(phrase)
-        if re.search(pattern, normalized_pred) is None:
+        if _phrase_pattern(phrase).search(normalized_pred) is None:
             return False
     return True
 
@@ -101,11 +105,10 @@ def norm_phrase_set_match_ordered(
         return False
     start = 0
     for phrase in answer_phrases:
-        pattern = r"\b%s\b" % re.escape(phrase)
-        match = re.search(pattern, normalized_pred[start:])
+        match = _phrase_pattern(phrase).search(normalized_pred, start)
         if match is None:
             return False
-        start += match.end()
+        start = match.end()
     return True
 
 
